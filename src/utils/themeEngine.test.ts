@@ -6,6 +6,7 @@ import {
   normalizePortfolioData,
   parseImportBundle,
 } from './portfolioLogic.ts';
+import { resolveBaseAssetUrl } from './mediaStore.ts';
 import {
   COLOR_PRESETS,
   DEFAULT_THEME_CONFIG,
@@ -372,4 +373,27 @@ test('export and import backup round-trip preserves about, sizing, alignment, se
   assert.equal(parsed.data.theme?.sectionColors.contact?.background, '#0E172A');
   assert.equal(parsed.data.contact.whatsappButtonLabel?.ar, 'تواصل فوري عبر واتساب');
   assert.equal(parsed.media['avatar-1']?.name, 'portrait.webp');
+});
+
+test('resolveBaseAssetUrl rewrites /src/assets/ for GitHub Pages subpaths without breaking external or data URLs', () => {
+  assert.equal(
+    resolveBaseAssetUrl('/src/assets/images/demo.jpg', '/makrageh/'),
+    '/makrageh/src/assets/images/demo.jpg',
+  );
+  assert.equal(
+    resolveBaseAssetUrl('/src/assets/images/demo.jpg', '/makrageh'),
+    '/makrageh/src/assets/images/demo.jpg',
+  );
+  assert.equal(
+    resolveBaseAssetUrl('/src/assets/images/demo.jpg', './'),
+    './src/assets/images/demo.jpg',
+  );
+  assert.equal(
+    resolveBaseAssetUrl('https://example.com/photo.jpg', '/makrageh/'),
+    'https://example.com/photo.jpg',
+  );
+  assert.equal(
+    resolveBaseAssetUrl('data:image/png;base64,AAAA', '/makrageh/'),
+    'data:image/png;base64,AAAA',
+  );
 });

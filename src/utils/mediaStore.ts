@@ -254,6 +254,26 @@ export async function processUploadedImage(
   return record;
 }
 
+export function resolveBaseAssetUrl(
+  rawUrl: string | undefined,
+  baseUrl?: string,
+): string {
+  const trimmed = rawUrl?.trim() ?? '';
+  if (!trimmed) return '';
+  if (trimmed.startsWith('/src/assets/')) {
+    const resolvedBase =
+      baseUrl ??
+      (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL
+        ? import.meta.env.BASE_URL
+        : './');
+    const normalizedBase = resolvedBase.endsWith('/')
+      ? resolvedBase
+      : `${resolvedBase}/`;
+    return `${normalizedBase}${trimmed.slice(1)}`;
+  }
+  return trimmed;
+}
+
 export function resolveMediaSrc(
   mediaMap: Record<string, MediaAssetRecord>,
   mediaId?: string,
@@ -262,5 +282,5 @@ export function resolveMediaSrc(
   if (mediaId && mediaMap[mediaId]?.dataUrl) {
     return mediaMap[mediaId].dataUrl;
   }
-  return fallbackUrl?.trim() ?? '';
+  return resolveBaseAssetUrl(fallbackUrl);
 }
