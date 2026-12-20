@@ -1,0 +1,6 @@
+{
+  "name": "Makrageh — Creative Portfolio & Studio CMS",
+  "description": "Bilingual Arabic (RTL) and English (LTR) freelance creative portfolio for Makrageh featuring branding, packaging, signage, social media, video production, web design, and a built-in no-code CMS with local IndexedDB media storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
